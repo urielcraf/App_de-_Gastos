@@ -241,7 +241,7 @@ function Tarjeta({
             .sort((x, y) => (x.id === b.categoria_sugerida ? -1 : y.id === b.categoria_sugerida ? 1 : x.orden - y.orden))
             .map((c) => (
               <Chip key={c.id} activo={c.id === b.categoria_id} onClick={() => alCambiar({ categoria_id: c.id })}>
-                <IconoCategoria icono={c.icono} className="size-4" />
+                <IconoCategoria icono={c.icono} className="size-5" />
                 {c.nombre}
               </Chip>
             ))}
@@ -280,7 +280,7 @@ function Tarjeta({
                   }}
                   className="flex w-full items-center gap-2 px-3.5 py-2.5 text-left text-[15px] hover:bg-superficie-2"
                 >
-                  <IconoLugar tipo={l.tipo} className="size-4 text-tinta-3" />
+                  <IconoLugar tipo={l.tipo} className="size-6" />
                   {l.nombre}
                 </button>
               </li>
@@ -297,7 +297,7 @@ function Tarjeta({
                   activo={b.lugar_nuevo?.tipo === t.id}
                   onClick={() => alCambiar({ lugar_nuevo: { nombre: b.lugar_nuevo!.nombre, tipo: t.id } })}
                 >
-                  <IconoLugar tipo={t.id} className="size-4" />
+                  <IconoLugar tipo={t.id} className="size-5" />
                   {t.nombre}
                 </Chip>
               ))}

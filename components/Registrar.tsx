@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { Camera, LoaderCircle, Mic, PenLine, Send, Sparkles, Square } from "lucide-react";
+import { LoaderCircle, Mic, PenLine, Send, Square } from "lucide-react";
+import { Icono3D } from "./Iconos";
 import { useVoz } from "@/lib/useVoz";
 import { interpretar, borradorVacio, borradorDeGasto } from "@/lib/interprete";
 import { leerTicket } from "@/lib/ocr";
@@ -158,8 +159,8 @@ export default function Registrar({ datos, cargando, alInterpretar, alEditar, al
         disabled={leyendo !== null}
         className="mt-3 flex w-full items-center gap-3 rounded-2xl bg-superficie p-4 text-left shadow-tarjeta disabled:opacity-80"
       >
-        <span className="grid size-11 place-items-center rounded-xl bg-acento-fondo text-acento">
-          {leyendo !== null ? <LoaderCircle className="size-5 animate-spin" aria-hidden /> : <Camera className="size-5" aria-hidden />}
+        <span className="grid size-12 shrink-0 place-items-center">
+          {leyendo !== null ? <LoaderCircle className="size-6 animate-spin text-acento" aria-hidden /> : <Icono3D nombre="u-camara" className="size-12" />}
         </span>
         <span className="flex-1">
           <span className="block font-semibold">
@@ -175,7 +176,7 @@ export default function Registrar({ datos, cargando, alInterpretar, alEditar, al
 
       {!cargando && datos.gastos.length === 0 && (
         <section className="mt-3 flex items-center gap-3 rounded-2xl border border-dashed border-acento/50 bg-acento-fondo p-4">
-          <Sparkles className="size-5 shrink-0 text-acento" aria-hidden />
+          <Icono3D nombre="u-brillos" className="size-9 shrink-0" />
           <p className="flex-1 text-[14px] leading-snug">¿Quieres ver cómo se ve con dos meses de gastos?</p>
           <button
             disabled={cargandoEjemplo}

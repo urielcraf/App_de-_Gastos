@@ -27,7 +27,8 @@ export function diaSemana(iso: string): number {
 }
 
 export const DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
-export const DIAS_CORTOS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+export const DIAS_PLURAL = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábados", "domingos"];
+export const DIAS_CORTOS =["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
 export const MESES = [
   "enero", "febrero", "marzo", "abril", "mayo", "junio",
   "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
@@ -70,7 +71,7 @@ const pesos = new Intl.NumberFormat("es-MX", {
   style: "currency",
   currency: "MXN",
   maximumFractionDigits: 2,
-  minimumFractionDigits: 0,
+  minimumFractionDigits: 2,
 });
 const pesosRedondo = new Intl.NumberFormat("es-MX", {
   style: "currency",
@@ -79,5 +80,6 @@ const pesosRedondo = new Intl.NumberFormat("es-MX", {
 });
 
 export function dinero(n: number, redondo = false): string {
-  return (redondo ? pesosRedondo : pesos).format(n);
+  // enteros sin centavos ($250); con centavos, siempre dos ($1,240.50)
+  return (redondo || Number.isInteger(Math.round(n * 100) / 100) ? pesosRedondo : pesos).format(n);
 }

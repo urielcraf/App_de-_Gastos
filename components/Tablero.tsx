@@ -1,8 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowDownRight, ArrowUpRight, CalendarDays, MapPin, PieChart } from "lucide-react";
-import { DIAS, DIAS_CORTOS, aFecha, diaSemana, dinero, hoyISO, mesDe, moverMes, nombreMes, sumarDias } from "@/lib/fechas";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { Icono3D } from "./Iconos";
+import { DIAS, DIAS_CORTOS, DIAS_PLURAL, aFecha, diaSemana, dinero, hoyISO, mesDe, moverMes, nombreMes, sumarDias } from "@/lib/fechas";
 import type { Datos } from "@/lib/datos";
 import type { Gasto } from "@/lib/tipos";
 
@@ -42,7 +43,7 @@ export default function Tablero({ datos }: { datos: Datos }) {
     const porDia = Array(7).fill(0) as number[];
     for (const g of gs) if (g.fecha >= desde && g.fecha <= hoy) porDia[diaSemana(g.fecha)] += g.monto;
     const maxDia = Math.max(...porDia);
-    const diaCaro = maxDia > 0 ? { dia: DIAS[porDia.indexOf(maxDia)], promedio: maxDia / 12 } : null;
+    const diaCaro = maxDia > 0 ? { dia: DIAS_PLURAL[porDia.indexOf(maxDia)], promedio: maxDia / 12 } : null;
 
     // lugar más visitado este mes
     let topLugar: { nombre: string; visitas: number; total: number } | null = null;
@@ -124,27 +125,25 @@ export default function Tablero({ datos }: { datos: Datos }) {
       <ul className="overflow-hidden rounded-3xl bg-superficie shadow-tarjeta">
         {[
           {
-            Icono: PieChart,
+            icono: "u-dinero",
             titulo: "Se te va más en",
             texto: t.topCat ? `${t.topCat.nombre} · ${Math.round(t.topCat.pct * 100)} % del mes` : "Aún sin datos",
           },
           {
-            Icono: CalendarDays,
+            icono: "u-calendario",
             titulo: "Tu día más caro",
-            texto: t.diaCaro ? `Los ${t.diaCaro.dia.toLowerCase()} · ${dinero(t.diaCaro.promedio, true)} en promedio` : "Aún sin datos",
+            texto: t.diaCaro ? `Los ${t.diaCaro.dia} · ${dinero(t.diaCaro.promedio, true)} en promedio` : "Aún sin datos",
           },
           {
-            Icono: MapPin,
+            icono: "l-otro",
             titulo: "Donde más compras",
             texto: t.topLugar
               ? `${t.topLugar.nombre} · ${t.topLugar.visitas} ${t.topLugar.visitas === 1 ? "visita" : "visitas"}, ${dinero(t.topLugar.total, true)}`
               : "Aún sin datos",
           },
-        ].map(({ Icono, titulo, texto }) => (
+        ].map(({ icono, titulo, texto }) => (
           <li key={titulo} className="flex items-center gap-3 border-b border-linea px-4 py-3 last:border-0">
-            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-acento-fondo text-acento">
-              <Icono className="size-[18px]" aria-hidden />
-            </span>
+            <Icono3D nombre={icono} className="size-10 shrink-0" />
             <span className="min-w-0">
               <span className="block text-[12px] font-semibold text-tinta-3">{titulo}</span>
               <span className="block truncate text-[15px] font-semibold">{texto}</span>

@@ -55,7 +55,7 @@ export default function Lugares({ datos, alCambiar }: { datos: Datos; alCambiar:
               onClick={() => setTipo(tipo === t.id ? null : t.id)}
               className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13.5px] font-semibold ${tipo === t.id ? "border-tinta bg-tinta text-fondo" : "border-linea bg-superficie text-tinta-2"}`}
             >
-              <IconoLugar tipo={t.id} className="size-4" />
+              <IconoLugar tipo={t.id} className="size-5" />
               {t.nombre}
             </button>
           ))}
@@ -73,9 +73,7 @@ export default function Lugares({ datos, alCambiar }: { datos: Datos; alCambiar:
             return (
               <li key={l.id} className="border-b border-linea last:border-0">
                 <button onClick={() => setEdicion({ ...l })} className="flex w-full items-center gap-3 px-4 py-3 text-left active:bg-superficie-2">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-superficie-2 text-tinta-2">
-                    <IconoLugar tipo={l.tipo} className="size-[19px]" />
-                  </span>
+                  <IconoLugar tipo={l.tipo} className="size-10 shrink-0" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-semibold">{l.nombre}</span>
                     <span className="block truncate text-[13px] text-tinta-3">
@@ -89,7 +87,7 @@ export default function Lugares({ datos, alCambiar }: { datos: Datos; alCambiar:
                     <span className="cifra block text-[15px] font-bold">{dinero(total, true)}</span>
                     {cat && (
                       <span className="flex items-center justify-end gap-1 text-[12px] text-tinta-3">
-                        <IconoCategoria icono={cat.icono} className="size-3" />
+                        <IconoCategoria icono={cat.icono} className="size-4" />
                         {cat.nombre.split(" ")[0]}
                       </span>
                     )}
@@ -201,7 +199,7 @@ function EditarLugar({
                   onClick={() => setL({ ...l, tipo: t.id })}
                   className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13.5px] font-semibold ${l.tipo === t.id ? "border-acento bg-acento text-sobre-acento" : "border-linea text-tinta-2"}`}
                 >
-                  <IconoLugar tipo={t.id} className="size-4" />
+                  <IconoLugar tipo={t.id} className="size-5" />
                   {t.nombre}
                 </button>
               ))}
@@ -233,7 +231,7 @@ function EditarLugar({
                   onClick={() => setL({ ...l, categoria_id: c.id })}
                   className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13.5px] font-semibold ${l.categoria_id === c.id ? "border-acento bg-acento text-sobre-acento" : "border-linea text-tinta-2"}`}
                 >
-                  <IconoCategoria icono={c.icono} className="size-4" />
+                  <IconoCategoria icono={c.icono} className="size-5" />
                   {c.nombre}
                 </button>
               ))}

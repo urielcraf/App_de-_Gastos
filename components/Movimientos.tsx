@@ -68,7 +68,7 @@ export default function Movimientos({ datos, alEditar }: { datos: Datos; alEdita
               onClick={() => setCategoria(categoria === c.id ? null : c.id)}
               className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13.5px] font-semibold ${categoria === c.id ? "border-tinta bg-tinta text-fondo" : "border-linea bg-superficie text-tinta-2"}`}
             >
-              <IconoCategoria icono={c.icono} className="size-4" />
+              <IconoCategoria icono={c.icono} className="size-5" />
               {c.nombre}
             </button>
           ))}

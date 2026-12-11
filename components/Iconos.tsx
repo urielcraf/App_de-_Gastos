@@ -1,49 +1,39 @@
-import {
-  BookOpen, Car, Coffee, Gift, Globe, House, MapPin, Package, PawPrint, Pill, Repeat, Shirt,
-  ShoppingBasket, ShoppingCart, Store, Tag, Ticket, Utensils, Fuel, Wrench, Tent, Cross,
-  type LucideIcon,
-} from "lucide-react";
+/* eslint-disable @next/next/no-img-element */
 import type { TipoLugar } from "@/lib/tipos";
 
-export const ICONOS_CATEGORIA: Record<string, LucideIcon> = {
-  cart: ShoppingCart,
-  utensils: Utensils,
-  coffee: Coffee,
-  car: Car,
-  home: House,
-  pill: Pill,
-  ticket: Ticket,
-  shirt: Shirt,
-  repeat: Repeat,
-  book: BookOpen,
-  paw: PawPrint,
-  gift: Gift,
-  package: Package,
-  tag: Tag,
-};
+// Íconos 3D: Microsoft Fluent Emoji (licencia MIT), copiados en /public/iconos.
+const CATEGORIAS = new Set([
+  "cart", "utensils", "coffee", "car", "home", "pill", "ticket", "shirt", "repeat", "book", "paw", "gift", "package", "tag",
+]);
 
-export const ICONOS_ELEGIBLES = Object.keys(ICONOS_CATEGORIA);
+export const ICONOS_ELEGIBLES = [...CATEGORIAS];
 
-export function IconoCategoria({ icono, className }: { icono?: string | null; className?: string }) {
-  const C = (icono && ICONOS_CATEGORIA[icono]) || Tag;
-  return <C className={className} aria-hidden strokeWidth={1.9} />;
+export function Icono3D({ nombre, className }: { nombre: string; className?: string }) {
+  return <img src={`/iconos/${nombre}.png`} alt="" aria-hidden draggable={false} className={`select-none object-contain ${className ?? ""}`} />;
 }
 
-const ICONOS_LUGAR: Record<TipoLugar, LucideIcon> = {
-  super: ShoppingCart,
-  tianguis: Tent,
-  mercado: ShoppingBasket,
-  tienda: Store,
-  restaurante: Utensils,
-  cafe: Coffee,
-  farmacia: Cross,
-  gasolinera: Fuel,
-  en_linea: Globe,
-  servicio: Wrench,
-  otro: MapPin,
+export function IconoCategoria({ icono, className }: { icono?: string | null; className?: string }) {
+  return <Icono3D nombre={icono && CATEGORIAS.has(icono) ? icono : "tag"} className={className} />;
+}
+
+const LUGAR: Record<TipoLugar, string> = {
+  super: "cart",
+  tianguis: "l-tianguis",
+  mercado: "l-mercado",
+  tienda: "l-tienda",
+  restaurante: "utensils",
+  cafe: "coffee",
+  farmacia: "pill",
+  gasolinera: "l-gasolinera",
+  en_linea: "l-en_linea",
+  servicio: "l-servicio",
+  otro: "l-otro",
 };
 
 export function IconoLugar({ tipo, className }: { tipo: TipoLugar; className?: string }) {
-  const C = ICONOS_LUGAR[tipo] ?? MapPin;
-  return <C className={className} aria-hidden strokeWidth={1.9} />;
+  return <Icono3D nombre={LUGAR[tipo] ?? "l-otro"} className={className} />;
+}
+
+export function Logo({ className }: { className?: string }) {
+  return <img src="/logo.svg" alt="Mis gastos" draggable={false} className={className} />;
 }

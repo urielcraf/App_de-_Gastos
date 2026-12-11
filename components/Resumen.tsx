@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Banknote, CreditCard, ArrowLeftRight, CircleHelp } from "lucide-react";
 import {
-  DIAS, DIAS_CORTOS, aFecha, diaSemana, diasDelMes, dinero, hoyISO, mesDe, moverMes, nombreMes, sumarDias,
+  DIAS, DIAS_CORTOS, DIAS_PLURAL, aFecha, diaSemana, diasDelMes, dinero, hoyISO, mesDe, moverMes, nombreMes, sumarDias,
 } from "@/lib/fechas";
 import type { Datos } from "@/lib/datos";
 import type { Gasto } from "@/lib/tipos";
@@ -38,7 +38,7 @@ function FilaBarra({
     <li>
       <button onClick={alTocar} className="w-full py-2 text-left" aria-expanded={activa}>
         <div className="flex items-center gap-2.5">
-          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-superficie-2 text-tinta-2">{icono}</span>
+          <span className="grid size-8 shrink-0 place-items-center">{icono}</span>
           <span className="min-w-0 flex-1 truncate text-[14.5px] font-semibold">{nombre}</span>
           <span className="cifra shrink-0 text-[14.5px] font-bold">{dinero(valor, true)}</span>
         </div>
@@ -167,7 +167,7 @@ export default function Resumen({ datos, alQuitarEjemplo }: { datos: Datos; alQu
               {r.porCat.map(({ c, total, n }) => (
                 <FilaBarra
                   key={c.id}
-                  icono={<IconoCategoria icono={c.icono} className="size-4" />}
+                  icono={<IconoCategoria icono={c.icono} className="size-8" />}
                   nombre={c.nombre}
                   valor={total}
                   maximo={maxCat}
@@ -185,9 +185,9 @@ export default function Resumen({ datos, alQuitarEjemplo }: { datos: Datos; alQu
           <Tarjeta titulo="¿Qué días gastas más?" nota="promedio, últimas 12 semanas">
             <p className="mb-3 text-[14px] text-tinta-2">
               {selDiaSemana !== null ? (
-                <>Los <b className="text-tinta">{DIAS[selDiaSemana].toLowerCase()}</b> gastas <b className="cifra text-tinta">{dinero(r.promedioSemana[selDiaSemana], true)}</b> en promedio.</>
+                <>Los <b className="text-tinta">{DIAS_PLURAL[selDiaSemana]}</b> gastas <b className="cifra text-tinta">{dinero(r.promedioSemana[selDiaSemana], true)}</b> en promedio.</>
               ) : maxSemana > 0 ? (
-                <>Los <b className="text-tinta">{DIAS[diaTop].toLowerCase()}</b> son tu día más caro: <b className="cifra text-tinta">{dinero(maxSemana, true)}</b> en promedio.</>
+                <>Los <b className="text-tinta">{DIAS_PLURAL[diaTop]}</b> son tu día más caro: <b className="cifra text-tinta">{dinero(maxSemana, true)}</b> en promedio.</>
               ) : (
                 "Aún no hay suficientes datos."
               )}
@@ -263,7 +263,7 @@ export default function Resumen({ datos, alQuitarEjemplo }: { datos: Datos; alQu
                 {r.porLugar.map(({ l, total, n }) => (
                   <FilaBarra
                     key={l.id}
-                    icono={<IconoLugar tipo={l.tipo} className="size-4" />}
+                    icono={<IconoLugar tipo={l.tipo} className="size-8" />}
                     nombre={l.nombre}
                     valor={total}
                     maximo={maxLugar}

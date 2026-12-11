@@ -28,3 +28,7 @@ npm run dev
 ## Base de datos
 
 El esquema estÃ¡ en `supabase/migrations/`. Tablas: `categorias`, `lugares`, `gastos`, `reglas` (lo aprendido) y el bucket privado `tickets`. Cada persona solo ve sus filas (RLS con `auth.uid()`).
+
+## Créditos
+
+Íconos 3D: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (licencia MIT).

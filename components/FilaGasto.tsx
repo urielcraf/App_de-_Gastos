@@ -13,9 +13,7 @@ export default function FilaGasto({ gasto, datos, alTocar }: { gasto: Gasto; dat
   return (
     <li className="border-b border-linea last:border-0">
       <button onClick={alTocar} className="flex w-full items-center gap-3 px-4 py-3 text-left active:bg-superficie-2">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-superficie-2 text-tinta-2">
-          <IconoCategoria icono={cat?.icono} className="size-[19px]" />
-        </span>
+        <IconoCategoria icono={cat?.icono} className="size-10 shrink-0" />
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-1.5 truncate font-semibold">
             <span className="truncate">{gasto.concepto || cat?.nombre || "Gasto"}</span>

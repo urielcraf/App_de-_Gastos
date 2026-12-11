@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
-import { ChartColumn, ListOrdered, LoaderCircle, MapPin, Mic, Receipt } from "lucide-react";
+import { ChartColumn, ListOrdered, LoaderCircle, MapPin, Mic } from "lucide-react";
+import { Logo } from "./Iconos";
 import { supabase } from "@/lib/supabase";
 import { borrarEjemplo, cargarEjemplo, cargarTodo, type Datos } from "@/lib/datos";
 import { dinero, hoyISO, mesDe } from "@/lib/fechas";
@@ -125,10 +126,10 @@ export default function App() {
   if (!sesion) {
     return (
       <div className="mx-auto flex min-h-dvh max-w-[420px] flex-col items-center justify-center gap-4 px-6 text-center">
-        <div className="grid size-14 place-items-center rounded-2xl bg-acento text-sobre-acento">
-          <Receipt className="size-7" aria-hidden />
-        </div>
-        <h1 className="text-2xl font-bold tracking-tight">Mis gastos</h1>
+        <Logo className="size-20" />
+        <h1 className="text-[28px] font-extrabold tracking-tight">
+          Mis <span className="text-acento">gastos</span>
+        </h1>
         {errorAcceso ? (
           <>
             <p className="text-sm text-peligro">{errorAcceso}</p>
@@ -148,13 +149,16 @@ export default function App() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-[520px] flex-col">
       <header className="sticky top-0 z-20 flex items-center justify-between bg-fondo/90 px-5 pb-3 pt-[max(env(safe-area-inset-top),14px)] backdrop-blur">
-        <div>
-          <p className="text-[13px] font-medium text-tinta-3">Este mes</p>
-          <p className="cifra text-[22px] font-bold leading-tight">{dinero(totalMes)}</p>
+        <div className="flex items-center gap-2.5">
+          <Logo className="size-10" />
+          <span className="text-[19px] font-extrabold tracking-tight">
+            Mis <span className="text-acento">gastos</span>
+          </span>
         </div>
-        <span className="grid size-10 place-items-center rounded-2xl bg-acento text-sobre-acento" aria-hidden>
-          <Receipt className="size-5" />
-        </span>
+        <div className="text-right">
+          <p className="text-[12px] font-medium text-tinta-3">Este mes</p>
+          <p className="cifra text-[19px] font-bold leading-tight">{dinero(totalMes, true)}</p>
+        </div>
       </header>
 
       <main className="flex-1 px-4 pb-28">
