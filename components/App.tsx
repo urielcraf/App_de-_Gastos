@@ -1,13 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
-import { ChartColumn, ListOrdered, LogOut, MapPin, Mic } from "lucide-react";
+import { ChartColumn, ListOrdered, LoaderCircle, MapPin, Mic } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { cargarTodo, type Datos } from "@/lib/datos";
 import { dinero, hoyISO, mesDe } from "@/lib/fechas";
 import type { Borrador } from "@/lib/tipos";
-import Acceso from "./Acceso";
 import Registrar from "./Registrar";
 import Movimientos from "./Movimientos";
 import Resumen from "./Resumen";
@@ -33,13 +32,44 @@ export default function App() {
   const [pestana, setPestana] = useState<Pestana>("registrar");
   const [borradores, setBorradores] = useState<Borrador[] | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
+  const [errorAcceso, setErrorAcceso] = useState<string | null>(null);
+  const entrando = useRef(false);
+
+  /** Entra solo: cada dispositivo recibe su propia cuenta anónima y privada, sin correo. */
+  const entrar = useCallback(async () => {
+    if (entrando.current) return;
+    entrando.current = true;
+    setErrorAcceso(null);
+    const sb = supabase();
+    try {
+      const { data } = await sb.auth.getSession();
+      if (data.session) {
+        setSesion(data.session);
+        return;
+      }
+      const { data: nueva, error } = await sb.auth.signInAnonymously();
+      if (error) throw error;
+      setSesion(nueva.session);
+    } catch (e) {
+      const t = e instanceof Error ? e.message : "";
+      setErrorAcceso(
+        /anonymous/i.test(t)
+          ? "Falta activar el acceso automático en Supabase (Authentication → Sign In / Providers → Allow anonymous sign-ins)."
+          : "No pude entrar. Revisa tu conexión e intenta otra vez.",
+      );
+      setSesion(null);
+    } finally {
+      entrando.current = false;
+    }
+  }, []);
 
   useEffect(() => {
-    const sb = supabase();
-    sb.auth.getSession().then(({ data }) => setSesion(data.session));
-    const { data } = sb.auth.onAuthStateChange((_e, s) => setSesion(s));
+    entrar();
+    const { data } = supabase().auth.onAuthStateChange((_e, s) => {
+      if (s) setSesion(s);
+    });
     return () => data.subscription.unsubscribe();
-  }, []);
+  }, [entrar]);
 
   const recargar = useCallback(async () => {
     setCargando(true);
@@ -70,10 +100,28 @@ export default function App() {
     return datos.gastos.filter((g) => g.fecha.startsWith(mes)).reduce((s, g) => s + g.monto, 0);
   }, [datos.gastos]);
 
-  if (sesion === undefined) {
-    return <div className="grid min-h-dvh place-items-center text-tinta-3">Cargando…</div>;
+  if (!sesion) {
+    return (
+      <div className="mx-auto flex min-h-dvh max-w-[420px] flex-col items-center justify-center gap-4 px-6 text-center">
+        <div className="grid size-14 place-items-center rounded-2xl bg-acento text-sobre-acento">
+          <Mic className="size-7" aria-hidden />
+        </div>
+        <h1 className="text-2xl font-bold tracking-tight">Mis gastos</h1>
+        {errorAcceso ? (
+          <>
+            <p className="text-sm text-peligro">{errorAcceso}</p>
+            <button onClick={entrar} className="rounded-xl bg-acento px-5 py-3 font-bold text-sobre-acento">
+              Intentar de nuevo
+            </button>
+          </>
+        ) : (
+          <p className="flex items-center gap-2 text-sm text-tinta-3">
+            <LoaderCircle className="size-4 animate-spin" aria-hidden /> Entrando…
+          </p>
+        )}
+      </div>
+    );
   }
-  if (!sesion) return <Acceso />;
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-[520px] flex-col">
@@ -82,14 +130,9 @@ export default function App() {
           <p className="text-[13px] font-medium text-tinta-3">Este mes</p>
           <p className="cifra text-[22px] font-bold leading-tight">{dinero(totalMes)}</p>
         </div>
-        <button
-          onClick={() => supabase().auth.signOut()}
-          className="flex items-center gap-1.5 rounded-full px-3 py-2 text-[13px] font-medium text-tinta-3 hover:bg-superficie"
-          title={sesion.user.email ?? "Salir"}
-        >
-          <LogOut className="size-4" aria-hidden />
-          Salir
-        </button>
+        <span className="grid size-10 place-items-center rounded-2xl bg-acento text-sobre-acento" aria-hidden>
+          <Mic className="size-5" />
+        </span>
       </header>
 
       <main className="flex-1 px-4 pb-28">
