@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  --fondo: #f1f3f2;
+  --superficie: #ffffff;
+  --superficie-2: #f7f8f8;
+  --tinta: #0e1512;
+  --tinta-2: #4a5550;
+  --tinta-3: #7b8781;
+  --linea: #e2e6e4;
+  --acento: #087a4e;
+  --acento-suave: #4db383;
+  --acento-fondo: #e3f3eb;
+  --sobre-acento: #ffffff;
+  --peligro: #c2372b;
+  --sombra: 0 1px 2px rgb(14 21 18 / 0.06), 0 8px 24px rgb(14 21 18 / 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #0c0f0e;
+    --superficie: #14171c;
+    --superficie-2: #1a1e23;
+    --tinta: #eef2f0;
+    --tinta-2: #b3bdb8;
+    --tinta-3: #84908a;
+    --linea: #262b30;
+    --acento: #40c98a;
+    --acento-suave: #2a9466;
+    --acento-fondo: #13291f;
+    --sobre-acento: #04140c;
+    --peligro: #ff6b5e;
+    --sombra: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+  }
+}
+
+@theme inline {
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-superficie-2: var(--superficie-2);
+  --color-tinta: var(--tinta);
+  --color-tinta-2: var(--tinta-2);
+  --color-tinta-3: var(--tinta-3);
+  --color-linea: var(--linea);
+  --color-acento: var(--acento);
+  --color-acento-suave: var(--acento-suave);
+  --color-acento-fondo: var(--acento-fondo);
+  --color-sobre-acento: var(--sobre-acento);
+  --color-peligro: var(--peligro);
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --shadow-tarjeta: var(--sombra);
+}
+
+html,
+body {
+  background: var(--fondo);
+  color: var(--tinta);
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+.cifra {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.sin-barra {
+  scrollbar-width: none;
+}
+.sin-barra::-webkit-scrollbar {
+  display: none;
+}
+
+/* micrófono escuchando */
+@keyframes onda {
+  0% { transform: scale(1); opacity: 0.45; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+.onda {
+  animation: onda 1.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+.onda-2 {
+  animation-delay: 0.55s;
+}
+
+@keyframes subir {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.subir {
+  animation: subir 0.22s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onda,
+  .subir {
+    animation: none;
+  }
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+}
+@media (prefers-color-scheme: dark) {
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+  }
+}
