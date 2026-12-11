@@ -11,8 +11,15 @@ export interface Datos {
 }
 
 export async function cargarTodo(): Promise<Datos> {
+  const datos = await consultarTodo();
+  if (datos.categorias.length) return datos;
+  // primera vez en este dispositivo: crear las categorías base
+  await supabase().rpc("preparar_cuenta");
+  return consultarTodo();
+}
+
+async function consultarTodo(): Promise<Datos> {
   const sb = supabase();
-  await sb.rpc("preparar_cuenta");
   const [c, l, g, r] = await Promise.all([
     sb.from("categorias").select("id,nombre,icono,orden").order("orden"),
     sb.from("lugares").select("id,nombre,tipo,zona,lat,lng,categoria_id").order("nombre"),
