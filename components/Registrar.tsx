@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { Camera, LoaderCircle, Mic, PenLine, Send, Square } from "lucide-react";
+import { Camera, LoaderCircle, Mic, PenLine, Send, Sparkles, Square } from "lucide-react";
 import { useVoz } from "@/lib/useVoz";
 import { interpretar, borradorVacio, borradorDeGasto } from "@/lib/interprete";
 import { leerTicket } from "@/lib/ocr";
@@ -22,10 +22,12 @@ interface Props {
   cargando: boolean;
   alInterpretar: (b: Borrador[]) => void;
   alEditar: (b: Borrador[]) => void;
+  alCargarEjemplo: () => Promise<void>;
 }
 
-export default function Registrar({ datos, cargando, alInterpretar, alEditar }: Props) {
+export default function Registrar({ datos, cargando, alInterpretar, alEditar, alCargarEjemplo }: Props) {
   const [texto, setTexto] = useState("");
+  const [cargandoEjemplo, setCargandoEjemplo] = useState(false);
   const [leyendo, setLeyendo] = useState<number | null>(null);
   const [errorTicket, setErrorTicket] = useState<string | null>(null);
   const archivo = useRef<HTMLInputElement>(null);
@@ -170,6 +172,24 @@ export default function Registrar({ datos, cargando, alInterpretar, alEditar }: 
       </button>
       <input ref={archivo} type="file" accept="image/*" capture="environment" className="hidden" onChange={alElegirFoto} />
       {errorTicket && <p className="mt-2 px-1 text-sm text-peligro">{errorTicket}</p>}
+
+      {!cargando && datos.gastos.length === 0 && (
+        <section className="mt-3 flex items-center gap-3 rounded-2xl border border-dashed border-acento/50 bg-acento-fondo p-4">
+          <Sparkles className="size-5 shrink-0 text-acento" aria-hidden />
+          <p className="flex-1 text-[14px] leading-snug">¿Quieres ver cómo se ve con dos meses de gastos?</p>
+          <button
+            disabled={cargandoEjemplo}
+            onClick={async () => {
+              setCargandoEjemplo(true);
+              await alCargarEjemplo();
+              setCargandoEjemplo(false);
+            }}
+            className="shrink-0 rounded-xl bg-acento px-3.5 py-2 text-[13.5px] font-bold text-sobre-acento disabled:opacity-60"
+          >
+            {cargandoEjemplo ? "Cargando…" : "Ver ejemplo"}
+          </button>
+        </section>
+      )}
 
       {/* hoy */}
       <section className="mt-7">

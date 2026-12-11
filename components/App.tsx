@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { ChartColumn, ListOrdered, LoaderCircle, MapPin, Mic, Receipt } from "lucide-react";
 import { supabase } from "@/lib/supabase";
-import { cargarTodo, type Datos } from "@/lib/datos";
+import { borrarEjemplo, cargarEjemplo, cargarTodo, type Datos } from "@/lib/datos";
 import { dinero, hoyISO, mesDe } from "@/lib/fechas";
 import type { Borrador } from "@/lib/tipos";
 import Registrar from "./Registrar";
@@ -95,6 +95,28 @@ export default function App() {
     return () => clearTimeout(t);
   }, [aviso]);
 
+  async function cargarMuestra() {
+    try {
+      await cargarEjemplo();
+      await recargar();
+      setPestana("resumen");
+      setAviso("Listo: datos de ejemplo cargados");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "No se pudieron cargar los ejemplos");
+    }
+  }
+
+  async function quitarMuestra() {
+    if (!confirm("¿Quitar los datos de ejemplo? Lo que tú registraste se queda.")) return;
+    try {
+      await borrarEjemplo();
+      await recargar();
+      setAviso("Datos de ejemplo quitados");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "No se pudieron quitar los ejemplos");
+    }
+  }
+
   const totalMes = useMemo(() => {
     const mes = mesDe(hoyISO());
     return datos.gastos.filter((g) => g.fecha.startsWith(mes)).reduce((s, g) => s + g.monto, 0);
@@ -143,10 +165,16 @@ export default function App() {
           </div>
         )}
         {pestana === "registrar" && (
-          <Registrar datos={datos} cargando={cargando} alInterpretar={setBorradores} alEditar={setBorradores} />
+          <Registrar
+            datos={datos}
+            cargando={cargando}
+            alInterpretar={setBorradores}
+            alEditar={setBorradores}
+            alCargarEjemplo={cargarMuestra}
+          />
         )}
         {pestana === "movimientos" && <Movimientos datos={datos} alEditar={setBorradores} />}
-        {pestana === "resumen" && <Resumen datos={datos} />}
+        {pestana === "resumen" && <Resumen datos={datos} alQuitarEjemplo={quitarMuestra} />}
         {pestana === "lugares" && <Lugares datos={datos} alCambiar={recargar} />}
       </main>
 

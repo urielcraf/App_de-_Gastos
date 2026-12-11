@@ -8,6 +8,7 @@ import {
 import type { Datos } from "@/lib/datos";
 import type { Gasto } from "@/lib/tipos";
 import SelectorMes from "./SelectorMes";
+import Tablero from "./Tablero";
 import { IconoCategoria, IconoLugar } from "./Iconos";
 
 function suma(gs: Gasto[]) {
@@ -50,7 +51,7 @@ function FilaBarra({
   );
 }
 
-export default function Resumen({ datos }: { datos: Datos }) {
+export default function Resumen({ datos, alQuitarEjemplo }: { datos: Datos; alQuitarEjemplo: () => void }) {
   const hoy = hoyISO();
   const [mes, setMes] = useState(mesDe(hoy));
   const [selCat, setSelCat] = useState<string | null>(null);
@@ -127,8 +128,14 @@ export default function Resumen({ datos }: { datos: Datos }) {
   const maxDia = Math.max(...r.porDia, 0);
   const totalPagos = r.pagos.reduce((s, p) => s + p.total, 0) + r.sinMetodo;
 
+  const hayEjemplo = datos.gastos.some((g) => g.ejemplo);
+
   return (
     <div className="space-y-3 pt-2">
+      <h1 className="px-1 text-[24px] font-bold tracking-tight">Tu resumen</h1>
+      <Tablero datos={datos} />
+
+      <h2 className="px-1 pt-5 text-[18px] font-bold">Detalle por mes</h2>
       <SelectorMes mes={mes} alCambiar={setMes} />
 
       {/* cifra principal */}
@@ -306,6 +313,15 @@ export default function Resumen({ datos }: { datos: Datos }) {
             </section>
           )}
         </>
+      )}
+
+      {hayEjemplo && (
+        <p className="px-1 pt-2 text-center text-[13px] text-tinta-3">
+          Estás viendo datos de ejemplo.{" "}
+          <button onClick={alQuitarEjemplo} className="font-semibold text-tinta-2 underline">
+            Quitarlos
+          </button>
+        </p>
       )}
     </div>
   );

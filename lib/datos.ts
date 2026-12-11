@@ -18,7 +18,7 @@ export async function cargarTodo(): Promise<Datos> {
     sb.from("lugares").select("id,nombre,tipo,zona,lat,lng,categoria_id").order("nombre"),
     sb
       .from("gastos")
-      .select("id,monto,concepto,categoria_id,lugar_id,fecha,metodo_pago,origen,texto_original,ticket_path,created_at")
+      .select("id,monto,concepto,categoria_id,lugar_id,fecha,metodo_pago,origen,texto_original,ticket_path,created_at,ejemplo")
       .order("fecha", { ascending: false })
       .order("created_at", { ascending: false })
       .limit(5000),
@@ -146,6 +146,17 @@ export async function guardarLugar(l: Partial<Lugar> & { nombre: string; tipo: T
     ? await sb.from("lugares").update(fila).eq("id", l.id)
     : await sb.from("lugares").insert(fila);
   if (error) throw new Error(error.code === "23505" ? "Ya tienes un lugar con ese nombre" : error.message);
+}
+
+/** ~40 gastos de muestra de los últimos dos meses (se pueden quitar después). */
+export async function cargarEjemplo(): Promise<void> {
+  const { error } = await supabase().rpc("cargar_ejemplo");
+  if (error) throw new Error(error.message);
+}
+
+export async function borrarEjemplo(): Promise<void> {
+  const { error } = await supabase().rpc("borrar_ejemplo");
+  if (error) throw new Error(error.message);
 }
 
 export async function borrarLugar(id: string): Promise<void> {

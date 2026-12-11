@@ -43,6 +43,7 @@ export interface Gasto {
   texto_original: string | null;
   ticket_path: string | null;
   created_at: string;
+  ejemplo: boolean;
 }
 
 export interface Regla {
