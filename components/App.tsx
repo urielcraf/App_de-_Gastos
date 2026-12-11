@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
-import { ChartColumn, ListOrdered, LoaderCircle, MapPin, Mic } from "lucide-react";
+import { ChartColumn, ListOrdered, LoaderCircle, MapPin, Mic, Receipt } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { cargarTodo, type Datos } from "@/lib/datos";
 import { dinero, hoyISO, mesDe } from "@/lib/fechas";
@@ -104,7 +104,7 @@ export default function App() {
     return (
       <div className="mx-auto flex min-h-dvh max-w-[420px] flex-col items-center justify-center gap-4 px-6 text-center">
         <div className="grid size-14 place-items-center rounded-2xl bg-acento text-sobre-acento">
-          <Mic className="size-7" aria-hidden />
+          <Receipt className="size-7" aria-hidden />
         </div>
         <h1 className="text-2xl font-bold tracking-tight">Mis gastos</h1>
         {errorAcceso ? (
@@ -131,7 +131,7 @@ export default function App() {
           <p className="cifra text-[22px] font-bold leading-tight">{dinero(totalMes)}</p>
         </div>
         <span className="grid size-10 place-items-center rounded-2xl bg-acento text-sobre-acento" aria-hidden>
-          <Mic className="size-5" />
+          <Receipt className="size-5" />
         </span>
       </header>
 
